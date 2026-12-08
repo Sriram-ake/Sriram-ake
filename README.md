@@ -33,6 +33,8 @@
 <a href="https://github.com/Sriram-ake/JARVIS"><img src="./assets/cards/project-jarvis.svg" width="49%" alt="JARVIS" /></a> <a href="https://github.com/Sriram-ake/developer-command-center"><img src="./assets/cards/project-command-center.svg" width="49%" alt="developer-command-center" /></a>
 <br/>
 <a href="https://github.com/Sriram-ake/smarteducation"><img src="./assets/cards/project-smarteducation.svg" width="49%" alt="smarteducation" /></a> <a href="https://github.com/Sriram-ake/SynapCraft"><img src="./assets/cards/project-synapcraft.svg" width="49%" alt="SynapCraft" /></a>
+<br/>
+<a href="https://github.com/Sriram-ake/masteria"><img src="./assets/cards/project-masteria.svg" width="49%" alt="masteria" /></a> <a href="https://github.com/Sriram-ake/gamehub"><img src="./assets/cards/project-gamehub.svg" width="49%" alt="gamehub" /></a>
 
 <br/><br/>
 

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="42" viewBox="0 0 136 42" fill="none">
+  <rect x="1" y="1" width="134" height="40" rx="10" fill="#111116" stroke="#F59E0B" stroke-opacity="0.7" stroke-width="1.5"/>
+  <circle cx="18" cy="21" r="4" fill="#F59E0B"/>
+  <text x="76" y="25" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="11.5" font-weight="700">LEETCODE</text>
+</svg>

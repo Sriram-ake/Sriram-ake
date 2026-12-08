@@ -1,0 +1,956 @@
+{
+  "updatedAt": "2026-12-08",
+  "github": {
+    "name": "AKE SRIRAM",
+    "login": "Sriram-ake",
+    "repos": 17,
+    "ownRepos": 16,
+    "stars": 13,
+    "forks": 0,
+    "followers": 7,
+    "totalContributions": 280,
+    "currentStreak": 1,
+    "longestStreak": 4,
+    "topLangs": [
+      {
+        "name": "JavaScript",
+        "pct": 70.5
+      },
+      {
+        "name": "Java",
+        "pct": 20.7
+      },
+      {
+        "name": "Python",
+        "pct": 6.4
+      },
+      {
+        "name": "Kotlin",
+        "pct": 1.8
+      },
+      {
+        "name": "HTML",
+        "pct": 0.3
+      },
+      {
+        "name": "Jupyter Notebook",
+        "pct": 0.3
+      }
+    ],
+    "weeks": [
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 5
+          },
+          {
+            "contributionCount": 0
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 9
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          },
+          {
+            "contributionCount": 2
+          },
+          {
+            "contributionCount": 0
+          }
+        ]
+      }
+    ]
+  },
+  "leetcode": {
+    "total": 470,
+    "easy": 342,
+    "medium": 122,
+    "hard": 6,
+    "ranking": 250059
+  },
+  "codeforces": {
+    "handle": "Sriram_2007",
+    "rating": "Unrated",
+    "maxRating": "Contests",
+    "rank": "CHALLENGER"
+  }
+}

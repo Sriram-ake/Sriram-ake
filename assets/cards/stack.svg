@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="296" viewBox="0 0 1000 296" fill="none">
+  <rect width="1000" height="296" rx="18" fill="#111116" stroke="#27272A" stroke-width="1.5"/>
+  <text x="26" y="36" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.5">02 // ENGINEERING ARSENAL</text>
+  <text x="974" y="36" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="11">COLOR-CODED BENTO MATRIX</text>
+  
+      <rect x="24" y="64" width="468" height="96" rx="14" fill="#161109" stroke="#45270A"/>
+      <rect x="24" y="82" width="3.5" height="60" rx="1.75" fill="#F59E0B"/>
+      <text x="42" y="90" fill="#F59E0B" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2">01 // CORE LANGUAGES</text>
+      <text x="474" y="90" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5">92%</text>
+      <rect x="42" y="106" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="82" y="123" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">Java</text><rect x="128" y="106" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="168" y="123" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">Kotlin</text><rect x="214" y="106" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="254" y="123" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">Python</text><rect x="300" y="106" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="340" y="123" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">C++</text><rect x="386" y="106" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="426" y="123" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">JavaScript</text>
+      <rect x="42" y="144" width="432" height="4" rx="2" fill="#27272A"/>
+      <rect x="42" y="144" width="397" height="4" rx="2" fill="#F59E0B"/>
+      <rect x="508" y="64" width="468" height="96" rx="14" fill="#0B1320" stroke="#1E3A5F"/>
+      <rect x="508" y="82" width="3.5" height="60" rx="1.75" fill="#38BDF8"/>
+      <text x="526" y="90" fill="#38BDF8" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2">02 // FULL-STACK &amp; WEB</text>
+      <text x="958" y="90" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5">86%</text>
+      <rect x="526" y="106" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="566" y="123" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">HTML5</text><rect x="612" y="106" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="652" y="123" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">CSS3</text><rect x="698" y="106" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="738" y="123" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">React</text><rect x="784" y="106" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="824" y="123" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">Node.js</text><rect x="870" y="106" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="910" y="123" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">REST APIs</text>
+      <rect x="526" y="144" width="432" height="4" rx="2" fill="#27272A"/>
+      <rect x="526" y="144" width="372" height="4" rx="2" fill="#38BDF8"/>
+      <rect x="24" y="176" width="468" height="96" rx="14" fill="#091712" stroke="#065F46"/>
+      <rect x="24" y="194" width="3.5" height="60" rx="1.75" fill="#10B981"/>
+      <text x="42" y="202" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2">03 // AI &amp; AUTOMATION</text>
+      <text x="474" y="202" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5">84%</text>
+      <rect x="42" y="218" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="82" y="235" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">AI Agents</text><rect x="128" y="218" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="168" y="235" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">Jupyter</text><rect x="214" y="218" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="254" y="235" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">Python ML</text><rect x="300" y="218" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="340" y="235" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">Prompts</text><rect x="386" y="218" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="426" y="235" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">JARVIS</text>
+      <rect x="42" y="256" width="432" height="4" rx="2" fill="#27272A"/>
+      <rect x="42" y="256" width="363" height="4" rx="2" fill="#10B981"/>
+      <rect x="508" y="176" width="468" height="96" rx="14" fill="#180D15" stroke="#701A3E"/>
+      <rect x="508" y="194" width="3.5" height="60" rx="1.75" fill="#F43F5E"/>
+      <text x="526" y="202" fill="#F43F5E" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2">04 // DATA &amp; INFRA</text>
+      <text x="958" y="202" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5">88%</text>
+      <rect x="526" y="218" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="566" y="235" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">SQL</text><rect x="612" y="218" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="652" y="235" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">Git</text><rect x="698" y="218" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="738" y="235" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">GitHub</text><rect x="784" y="218" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="824" y="235" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">VS Code</text><rect x="870" y="218" width="80" height="26" rx="7" fill="#09090B" stroke="#27272A"/>
+                  <text x="910" y="235" text-anchor="middle" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="500">Linux</text>
+      <rect x="526" y="256" width="432" height="4" rx="2" fill="#27272A"/>
+      <rect x="526" y="256" width="380" height="4" rx="2" fill="#F43F5E"/>
+</svg>
