@@ -29,10 +29,12 @@ async function fetchJson(url, options = {}) {
 }
 
 async function fetchAvatarDataUri(avatarUrl) {
-  const localAvatar = path.join(ROOT_DIR, 'assets', 'avatar.jpg');
-  if (fs.existsSync(localAvatar)) {
-    const buf = fs.readFileSync(localAvatar);
-    return `data:image/jpeg;base64,${buf.toString('base64')}`;
+  for (const name of ['avatar-pro.jpg', 'avatar.jpg']) {
+    const localAvatar = path.join(ROOT_DIR, 'assets', name);
+    if (fs.existsSync(localAvatar)) {
+      const buf = fs.readFileSync(localAvatar);
+      return `data:image/jpeg;base64,${buf.toString('base64')}`;
+    }
   }
   try {
     const url = avatarUrl.includes('?') ? `${avatarUrl}&s=240` : `${avatarUrl}?s=240`;
@@ -250,24 +252,33 @@ async function gatherMetrics() {
   return metrics;
 }
 
-// UI/UX Pro Max + shadcn Zinc Dark Design Tokens
+// Load 3-layer Design System Tokens (Primitive -> Semantic -> Component)
+const TOKENS = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'assets', 'design-tokens.json'), 'utf8'));
+function resolveToken(ref) {
+  if (!ref || typeof ref !== 'string' || ref.startsWith('#')) return ref;
+  const parts = ref.split('.');
+  let cur = TOKENS;
+  for (const p of parts) cur = cur?.[p];
+  return typeof cur === 'string' && cur.includes('.') ? resolveToken(cur) : cur;
+}
+
 const THEME = {
-  bg: '#09090B',
-  card: '#111116',
-  cardAlt: '#18181F',
-  border: '#27272A',
-  text: '#FAFAFA',
-  muted: '#A1A1AA',
-  dim: '#71717A',
-  indigo: '#6366F1',
-  cyan: '#06B6D4',
-  sky: '#38BDF8',
-  violet: '#A855F7',
-  emerald: '#10B981',
-  amber: '#F59E0B',
-  rose: '#F43F5E',
-  sans: "Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-  mono: "'JetBrains Mono', 'Fira Code', Consolas, monospace",
+  bg: resolveToken(TOKENS.semantic['bg-canvas']),
+  card: resolveToken(TOKENS.semantic['bg-surface']),
+  cardAlt: resolveToken(TOKENS.semantic['bg-elevated']),
+  border: resolveToken(TOKENS.semantic['border-subtle']),
+  text: resolveToken(TOKENS.semantic['text-primary']),
+  muted: resolveToken(TOKENS.semantic['text-muted']),
+  dim: resolveToken(TOKENS.semantic['text-dim']),
+  indigo: resolveToken(TOKENS.semantic['accent-primary']),
+  cyan: resolveToken(TOKENS.semantic['accent-cyan']),
+  sky: resolveToken(TOKENS.semantic['accent-sky']),
+  violet: resolveToken(TOKENS.semantic['accent-violet']),
+  emerald: resolveToken(TOKENS.semantic['accent-emerald']),
+  amber: resolveToken(TOKENS.semantic['accent-amber']),
+  rose: resolveToken(TOKENS.semantic['accent-rose']),
+  sans: TOKENS.primitive.font.sans,
+  mono: TOKENS.primitive.font.mono,
 };
 
 const LANG_COLORS = {
@@ -285,23 +296,31 @@ function renderHero(m) {
   const avatarBlock = m.avatarDataUri
     ? `
     <clipPath id="avatar-clip">
-      <circle cx="0" cy="0" r="64"/>
+      <rect x="-62" y="-62" width="124" height="124" rx="24"/>
     </clipPath>
-    <g transform="translate(868, 134)">
-      <circle cx="0" cy="0" r="78" fill="none" stroke="url(#hero-ring)" stroke-width="2" stroke-dasharray="10 6" class="spin"/>
-      <circle cx="0" cy="0" r="69" fill="#09090B" stroke="#27272A" stroke-width="2"/>
-      <image href="${m.avatarDataUri}" x="-64" y="-68" width="128" height="148" clip-path="url(#avatar-clip)" preserveAspectRatio="xMidYMin slice"/>
-      <rect x="-44" y="54" width="88" height="22" rx="11" fill="#09090B" stroke="${THEME.emerald}" stroke-width="1.2"/>
-      <circle class="pulse" cx="-28" cy="65" r="3.5" fill="${THEME.emerald}"/>
-      <text x="6" y="69" text-anchor="middle" fill="${THEME.text}" font-family="${THEME.mono}" font-size="9.5" font-weight="700">ONLINE</text>
+    <g transform="translate(868, 122)">
+      <!-- Soft Aurora Halo Behind Frame -->
+      <rect x="-70" y="-70" width="140" height="140" rx="28" fill="url(#hero-ring)" opacity="0.16"/>
+      <!-- Sleek Squircle Frame -->
+      <rect x="-65" y="-65" width="130" height="130" rx="26" fill="#09090B" stroke="url(#hero-ring)" stroke-width="2"/>
+      <image href="${m.avatarDataUri}" x="-62" y="-62" width="124" height="138" clip-path="url(#avatar-clip)" preserveAspectRatio="xMidYMin slice"/>
+      <!-- Minimalist Corner HUD Brackets -->
+      <path d="M-74,-52 L-74,-74 L-52,-74" fill="none" stroke="${THEME.cyan}" stroke-width="2" stroke-linecap="round"/>
+      <path d="M52,-74 L74,-74 L74,-52" fill="none" stroke="${THEME.indigo}" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-74,52 L-74,74 L-52,74" fill="none" stroke="${THEME.amber}" stroke-width="2" stroke-linecap="round"/>
+      <path d="M52,74 L74,74 L74,52" fill="none" stroke="${THEME.rose}" stroke-width="2" stroke-linecap="round"/>
+      <!-- Status Badge -->
+      <rect x="-40" y="53" width="80" height="20" rx="10" fill="#09090B" stroke="${THEME.emerald}" stroke-width="1.2"/>
+      <circle class="pulse" cx="-24" cy="63" r="3.5" fill="${THEME.emerald}"/>
+      <text x="6" y="66.5" text-anchor="middle" fill="${THEME.text}" font-family="${THEME.mono}" font-size="9.5" font-weight="700">ONLINE</text>
     </g>`
     : `
-    <g transform="translate(868, 134)">
-      <circle cx="0" cy="0" r="66" fill="#18181F" stroke="url(#hero-ring)" stroke-width="2.5"/>
+    <g transform="translate(868, 122)">
+      <rect x="-65" y="-65" width="130" height="130" rx="26" fill="#18181F" stroke="url(#hero-ring)" stroke-width="2.5"/>
       <text x="0" y="10" text-anchor="middle" fill="${THEME.text}" font-family="${THEME.mono}" font-size="26" font-weight="800">AS</text>
     </g>`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="320" viewBox="0 0 1000 320" fill="none">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="292" viewBox="0 0 1000 292" fill="none">
   <defs>
     <linearGradient id="hero-aurora" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="${THEME.amber}"/>
@@ -340,8 +359,8 @@ function renderHero(m) {
     }
   </style>
 
-  <rect width="1000" height="320" rx="20" fill="${THEME.bg}" stroke="${THEME.border}" stroke-width="1.5"/>
-  <rect width="1000" height="320" rx="20" fill="url(#dots)"/>
+  <rect width="1000" height="292" rx="18" fill="${THEME.bg}" stroke="${THEME.border}" stroke-width="1.5"/>
+  <rect width="1000" height="292" rx="18" fill="url(#dots)"/>
   <circle cx="150" cy="70" r="230" fill="url(#glow-a)"/>
   <circle cx="520" cy="40" r="200" fill="url(#glow-b)"/>
   <circle cx="870" cy="140" r="210" fill="url(#glow-c)"/>
@@ -367,7 +386,7 @@ function renderHero(m) {
 
   ${avatarBlock}
 
-  <g transform="translate(32, 240)">
+  <g transform="translate(32, 222)">
     <rect x="0" y="0" width="218" height="52" rx="12" fill="#18120B" stroke="#45270A"/>
     <text x="16" y="20" fill="${THEME.amber}" font-family="${THEME.mono}" font-size="10" font-weight="700" letter-spacing="0.8">LEETCODE SOLVED</text>
     <text x="16" y="40" fill="${THEME.text}" font-family="${THEME.sans}" font-size="17" font-weight="800">${m.leetcode.total}+ Problems</text>
@@ -388,64 +407,26 @@ function renderHero(m) {
 }
 
 function renderAbout() {
-  const cx = 773;
-  const cy = 150;
-  const R = 68;
-  const axes = [
-    { label: 'DSA (92%)', val: 0.92, angle: -90 },
-    { label: 'JAVA / KOTLIN', val: 0.90, angle: -18 },
-    { label: 'FULL-STACK', val: 0.86, angle: 54 },
-    { label: 'AI & AGENTS', val: 0.84, angle: 126 },
-    { label: 'SQL & INFRA', val: 0.88, angle: 198 },
+  const pillars = [
+    { tag: 'AI & AGENTS', title: 'JARVIS • Automation • Prompt Workflows', bg: '#091712', border: '#065F46', accent: THEME.emerald, badge: 'ACTIVE' },
+    { tag: 'FULL-STACK', title: 'JavaScript • React • Node.js • SQL', bg: '#0B1320', border: '#1E3A5F', accent: THEME.sky, badge: 'WEB' },
+    { tag: 'CORE & MOBILE', title: 'Java • Kotlin • Android (SmartEducation)', bg: '#130D1E', border: '#4C1D95', accent: THEME.violet, badge: 'OOP' },
+    { tag: 'ALGORITHMS', title: '470+ LeetCode • Trees • Graphs • DP', bg: '#161109', border: '#45270A', accent: THEME.amber, badge: 'DSA' },
   ];
 
-  const pt = (r, deg) => {
-    const rad = (deg * Math.PI) / 180;
-    return [Math.round((cx + r * Math.cos(rad)) * 10) / 10, Math.round((cy + r * Math.sin(rad)) * 10) / 10];
-  };
-
-  const rings = [0.35, 0.68, 1.0]
-    .map((scale) => {
-      const pts = axes.map((a) => pt(R * scale, a.angle).join(',')).join(' ');
-      return `<polygon points="${pts}" fill="none" stroke="#27272A" stroke-width="1"/>`;
-    })
-    .join('');
-
-  const spokes = axes
-    .map((a) => {
-      const [x2, y2] = pt(R, a.angle);
-      return `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#27272A" stroke-width="1"/>`;
-    })
-    .join('');
-
-  const dataPoly = axes.map((a) => pt(R * a.val, a.angle).join(',')).join(' ');
-  const dots = axes
-    .map((a) => {
-      const [dx, dy] = pt(R * a.val, a.angle);
-      return `<circle cx="${dx}" cy="${dy}" r="4" fill="${THEME.cyan}" stroke="${THEME.bg}" stroke-width="1.5"/>`;
-    })
-    .join('');
-
-  const labels = axes
-    .map((a, i) => {
-      const [lx, ly] = pt(R + 18, a.angle);
-      const anchor = i === 0 ? 'middle' : i === 1 || i === 2 ? 'start' : 'end';
-      const dy = i === 0 ? -2 : i === 2 || i === 3 ? 10 : 4;
-      return `<text x="${lx}" y="${ly + dy}" text-anchor="${anchor}" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10" font-weight="600">${escapeXml(a.label)}</text>`;
+  const pillarRows = pillars
+    .map((p, idx) => {
+      const y = 56 + idx * 46;
+      return `
+      <rect x="568" y="${y}" width="410" height="38" rx="9" fill="${p.bg}" stroke="${p.border}"/>
+      <rect x="568" y="${y + 8}" width="3" height="22" rx="1.5" fill="${p.accent}"/>
+      <text x="582" y="${y + 23}" fill="${p.accent}" font-family="${THEME.mono}" font-size="10" font-weight="700">${escapeXml(p.tag)}</text>
+      <text x="684" y="${y + 23}" fill="${THEME.text}" font-family="${THEME.sans}" font-size="11.5" font-weight="600">${escapeXml(p.title)}</text>
+      <text x="966" y="${y + 23}" text-anchor="end" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="9.5" font-weight="700">${escapeXml(p.badge)}</text>`;
     })
     .join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="290" viewBox="0 0 1000 290" fill="none">
-  <defs>
-    <linearGradient id="radar-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${THEME.cyan}" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="${THEME.indigo}" stop-opacity="0.32"/>
-    </linearGradient>
-    <linearGradient id="radar-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${THEME.cyan}"/>
-      <stop offset="100%" stop-color="${THEME.violet}"/>
-    </linearGradient>
-  </defs>
   <style>
     .pulse { animation: pulse 2s ease-in-out infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
@@ -485,22 +466,18 @@ function renderAbout() {
   <text x="384" y="248" fill="${THEME.text}" font-family="${THEME.sans}" font-size="13.5" font-weight="700">APSSDC</text>
   <text x="372" y="264" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10">Skill Internship</text>
 
-  <!-- Right Bento Card: 5-Axis Capability Radar + Now Building -->
-  <rect x="546" y="0" width="454" height="290" rx="16" fill="#0D0F18" stroke="#1E293B" stroke-width="1.5"/>
-  <rect x="570" y="20" width="164" height="24" rx="6" fill="#131629" stroke="${THEME.indigo}" stroke-opacity="0.5"/>
-  <text x="580" y="36" fill="${THEME.sky}" font-family="${THEME.mono}" font-size="10.5" font-weight="700" letter-spacing="1">CAPABILITY RADAR</text>
-  <text x="976" y="36" text-anchor="end" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10">5-AXIS PROFILE</text>
+  <!-- Right Bento Card: 4-Pillar Engineering Focus -->
+  <rect x="546" y="0" width="454" height="290" rx="16" fill="${THEME.card}" stroke="${THEME.border}" stroke-width="1.5"/>
+  <rect x="568" y="18" width="176" height="24" rx="6" fill="#0F172A" stroke="${THEME.cyan}" stroke-opacity="0.45"/>
+  <text x="578" y="34" fill="${THEME.cyan}" font-family="${THEME.mono}" font-size="10.5" font-weight="700" letter-spacing="1">ENGINEERING FOCUS</text>
+  <text x="976" y="34" text-anchor="end" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10">4 CORE PILLARS</text>
 
-  ${rings}
-  ${spokes}
-  <polygon points="${dataPoly}" fill="url(#radar-fill)" stroke="url(#radar-stroke)" stroke-width="2"/>
-  ${dots}
-  ${labels}
+  ${pillarRows}
 
-  <rect x="568" y="246" width="410" height="30" rx="8" fill="#111827" stroke="#1E293B"/>
-  <circle class="pulse" cx="584" cy="261" r="3.5" fill="${THEME.emerald}"/>
-  <text x="596" y="265" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10.5">BUILDING:</text>
-  <text x="662" y="265" fill="${THEME.text}" font-family="${THEME.mono}" font-size="10.5" font-weight="700">JARVIS AI &amp; Full-Stack Systems</text>
+  <rect x="568" y="244" width="410" height="32" rx="9" fill="#0F172A" stroke="#1E293B"/>
+  <circle class="pulse" cx="584" cy="260" r="3.5" fill="${THEME.emerald}"/>
+  <text x="596" y="264" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10.5">NOW BUILDING:</text>
+  <text x="686" y="264" fill="${THEME.text}" font-family="${THEME.mono}" font-size="10.5" font-weight="700">JARVIS AI &amp; Full-Stack Systems</text>
 </svg>`;
 }
 
@@ -578,44 +555,54 @@ function renderStack() {
 }
 
 function renderGithubStats(m) {
-  const score = Math.min(99, 74 + Math.round(m.github.repos * 0.8 + m.github.stars * 0.5));
-  const circumference = 2 * Math.PI * 46;
+  const score = Math.min(99, 76 + Math.round(m.github.repos * 0.8 + m.github.stars * 0.5));
+  const circumference = 2 * Math.PI * 44;
   const offset = Math.round(circumference * (1 - score / 100));
+
+  const tiles = [
+    { label: 'STARS EARNED', val: m.github.stars, bg: '#161109', border: '#45270A', accent: THEME.amber },
+    { label: 'COMMITS', val: m.github.totalContributions, bg: '#0B1622', border: '#164E63', accent: THEME.cyan },
+    { label: 'REPOSITORIES', val: m.github.repos, bg: '#130D1E', border: '#4C1D95', accent: THEME.violet },
+    { label: 'FOLLOWERS', val: m.github.followers, bg: '#091712', border: '#065F46', accent: THEME.emerald },
+  ];
+
+  const tileSvg = tiles
+    .map((t, i) => {
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      const x = 22 + col * 144;
+      const y = 52 + row * 80;
+      return `
+      <rect x="${x}" y="${y}" width="134" height="70" rx="12" fill="${t.bg}" stroke="${t.border}"/>
+      <text x="${x + 14}" y="${y + 23}" fill="${t.accent}" font-family="${THEME.mono}" font-size="9.5" font-weight="700" letter-spacing="0.8">${t.label}</text>
+      <text x="${x + 14}" y="${y + 54}" fill="${THEME.text}" font-family="${THEME.sans}" font-size="24" font-weight="900">${t.val}</text>`;
+    })
+    .join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="490" height="230" viewBox="0 0 490 230" fill="none">
   <defs>
     <linearGradient id="ghs-ring" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${THEME.amber}"/>
+      <stop offset="0%" stop-color="${THEME.cyan}"/>
+      <stop offset="50%" stop-color="${THEME.indigo}"/>
       <stop offset="100%" stop-color="${THEME.emerald}"/>
     </linearGradient>
   </defs>
   <rect width="490" height="230" rx="18" fill="${THEME.card}" stroke="${THEME.border}" stroke-width="1.5"/>
-  <text x="24" y="34" fill="${THEME.emerald}" font-family="${THEME.mono}" font-size="11.5" font-weight="700" letter-spacing="1.4">GITHUB TELEMETRY</text>
+  <text x="22" y="34" fill="${THEME.emerald}" font-family="${THEME.mono}" font-size="11.5" font-weight="700" letter-spacing="1.4">GITHUB TELEMETRY</text>
+  <text x="468" y="34" text-anchor="end" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10">SCORE ${score}/100</text>
 
-  <g font-family="${THEME.sans}">
-    <text x="24" y="74" fill="${THEME.muted}" font-size="13">Total Stars Earned</text>
-    <text x="270" y="74" text-anchor="end" fill="${THEME.amber}" font-family="${THEME.mono}" font-size="15" font-weight="700">${m.github.stars}</text>
+  ${tileSvg}
 
-    <text x="24" y="106" fill="${THEME.muted}" font-size="13">Total Contributions</text>
-    <text x="270" y="106" text-anchor="end" fill="${THEME.sky}" font-family="${THEME.mono}" font-size="15" font-weight="700">${m.github.totalContributions}</text>
-
-    <text x="24" y="138" fill="${THEME.muted}" font-size="13">Public Repositories</text>
-    <text x="270" y="138" text-anchor="end" fill="${THEME.text}" font-family="${THEME.mono}" font-size="15" font-weight="700">${m.github.repos}</text>
-
-    <text x="24" y="170" fill="${THEME.muted}" font-size="13">Network Followers</text>
-    <text x="270" y="170" text-anchor="end" fill="${THEME.violet}" font-family="${THEME.mono}" font-size="15" font-weight="700">${m.github.followers}</text>
-
-    <text x="24" y="202" fill="${THEME.muted}" font-size="13">Longest Streak</text>
-    <text x="270" y="202" text-anchor="end" fill="${THEME.emerald}" font-family="${THEME.mono}" font-size="15" font-weight="700">${m.github.longestStreak} days</text>
-  </g>
-
-  <g transform="translate(386, 122)">
-    <circle cx="0" cy="0" r="46" stroke="#27272A" stroke-width="8" fill="none"/>
-    <circle cx="0" cy="0" r="46" stroke="url(#ghs-ring)" stroke-width="8" stroke-linecap="round"
+  <!-- Right Rank Hero Panel -->
+  <rect x="314" y="52" width="154" height="150" rx="14" fill="#0D111A" stroke="#1E293B"/>
+  <g transform="translate(391, 114)">
+    <circle cx="0" cy="0" r="44" stroke="#27272A" stroke-width="7.5" fill="none"/>
+    <circle cx="0" cy="0" r="44" stroke="url(#ghs-ring)" stroke-width="7.5" stroke-linecap="round"
       stroke-dasharray="${Math.round(circumference)}" stroke-dashoffset="${offset}" transform="rotate(-90)" fill="none"/>
-    <text x="0" y="6" text-anchor="middle" fill="${THEME.text}" font-family="${THEME.sans}" font-size="26" font-weight="900">A+</text>
-    <text x="0" y="24" text-anchor="middle" fill="${THEME.emerald}" font-family="${THEME.mono}" font-size="9" letter-spacing="1">BUILDER</text>
+    <text x="0" y="7" text-anchor="middle" fill="${THEME.text}" font-family="${THEME.sans}" font-size="25" font-weight="900">A+</text>
+    <text x="0" y="24" text-anchor="middle" fill="${THEME.cyan}" font-family="${THEME.mono}" font-size="8.5" font-weight="700" letter-spacing="1">TIER</text>
   </g>
+  <text x="391" y="186" text-anchor="middle" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10">STREAK: <tspan fill="${THEME.emerald}" font-weight="700">${m.github.longestStreak}d</tspan></text>
 </svg>`;
 }
 
@@ -656,50 +643,127 @@ function renderLanguages(m) {
 }
 
 function renderActivity(m) {
-  const weeks = m.github.weeks;
+  const weeks = m.github.weeks.slice(-34);
   const cellSize = 13;
-  const gap = 4;
-  const startX = 28;
-  const startY = 62;
+  const gap = 4.5;
+  const startX = 48;
+  const startY = 64;
 
   const cells = weeks
     .map((w, wi) =>
       w.contributionDays
         .map((d, di) => {
           const c = d.contributionCount;
+          const x = Math.round((startX + wi * (cellSize + gap)) * 10) / 10;
+          const y = Math.round((startY + di * (cellSize + gap)) * 10) / 10;
+          if (c === 0) {
+            return `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3" fill="#14141A" stroke="#1F1F28" stroke-width="0.7"/>`;
+          }
+          // Cohesive Cyan-to-Ice luminescence scale (no noisy rainbow)
           const fill =
-            c === 0
-              ? '#18181B'
-              : c <= 2
-              ? '#064E3B'
+            c <= 2
+              ? '#164E63'
               : c <= 5
-              ? '#059669'
+              ? '#0891B2'
               : c <= 8
-              ? '#10B981'
-              : '#34D399';
-          return `<rect x="${startX + wi * (cellSize + gap)}" y="${startY + di * (cellSize + gap)}" width="${cellSize}" height="${cellSize}" rx="3" fill="${fill}"/>`;
+              ? '#06B6D4'
+              : '#67E8F9';
+          const halo =
+            c > 5
+              ? `<rect x="${x - 1.5}" y="${y - 1.5}" width="${cellSize + 3}" height="${cellSize + 3}" rx="4" fill="${fill}" opacity="0.2"/>`
+              : '';
+          const bevel = `<line x1="${x + 2}" y1="${y + 1}" x2="${x + cellSize - 2}" y2="${y + 1}" stroke="#FFFFFF" stroke-opacity="${c > 8 ? '0.65' : '0.25'}" stroke-width="1" stroke-linecap="round"/>`;
+          const cls = c > 8 ? ' class="peak-cell"' : '';
+          return `${halo}<rect${cls} x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3" fill="${fill}"/>${bevel}`;
         })
         .join('')
     )
     .join('');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="210" viewBox="0 0 1000 210" fill="none">
-  <rect width="1000" height="210" rx="18" fill="${THEME.card}" stroke="${THEME.border}" stroke-width="1.5"/>
-  <text x="28" y="36" fill="${THEME.emerald}" font-family="${THEME.mono}" font-size="12" font-weight="700" letter-spacing="1.5">03 // CONTRIBUTION VELOCITY</text>
-  <text x="972" y="36" text-anchor="end" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="11">UPDATED ${m.updatedAt}</text>
+  // Smooth Cubic Bezier curve for weekly momentum
+  const weekTotals = weeks.map((w) => w.contributionDays.reduce((s, d) => s + d.contributionCount, 0));
+  const maxWeek = Math.max(...weekTotals, 1);
+  const spX0 = startX;
+  const spW = weeks.length * (cellSize + gap) - gap;
+  const spYBase = 218;
+  const spH = 24;
+  const pts = weekTotals.map((val, i) => [
+    Math.round((spX0 + (i / Math.max(weekTotals.length - 1, 1)) * spW) * 10) / 10,
+    Math.round((spYBase - (val / maxWeek) * spH) * 10) / 10,
+  ]);
+
+  let smoothPath = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x0, y0] = pts[i];
+    const [x1, y1] = pts[i + 1];
+    const mx = Math.round(((x0 + x1) / 2) * 10) / 10;
+    smoothPath += ` C${mx},${y0} ${mx},${y1} ${x1},${y1}`;
+  }
+  const areaPath = `${smoothPath} L${pts[pts.length - 1][0]},${spYBase} L${pts[0][0]},${spYBase} Z`;
+
+  const months = ['MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  const monthLabels = months
+    .map((mon, idx) => `<text x="${startX + idx * 74}" y="54" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9.5" font-weight="600">${mon}</text>`)
+    .join('');
+
+  const legendColors = ['#14141A', '#164E63', '#0891B2', '#06B6D4', '#67E8F9'];
+  const legend = legendColors
+    .map((col, idx) => `<rect x="${490 + idx * 15}" y="26" width="11" height="11" rx="2.5" fill="${col}" stroke="#27272A" stroke-width="0.6"/>`)
+    .join('');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="236" viewBox="0 0 1000 236" fill="none">
+  <defs>
+    <linearGradient id="spark-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="60%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#67E8F9"/>
+    </linearGradient>
+    <linearGradient id="spark-area" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .peak-cell { animation: peakPulse 2.4s ease-in-out infinite; }
+    @keyframes peakPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+    @media (prefers-reduced-motion: reduce) { .peak-cell { animation: none; } }
+  </style>
+
+  <rect width="1000" height="236" rx="18" fill="${THEME.card}" stroke="${THEME.border}" stroke-width="1.5"/>
+  <text x="28" y="36" fill="${THEME.cyan}" font-family="${THEME.mono}" font-size="12" font-weight="700" letter-spacing="1.5">03 // CONTRIBUTION MATRIX</text>
+
+  <text x="456" y="35" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9.5">LESS</text>
+  ${legend}
+  <text x="570" y="35" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9.5">PEAK</text>
+  <text x="972" y="36" text-anchor="end" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10.5">SYNCED ${m.updatedAt}</text>
+
+  <!-- Day & Month Axis Labels -->
+  ${monthLabels}
+  <text x="28" y="88" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9">M</text>
+  <text x="28" y="123" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9">W</text>
+  <text x="28" y="158" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9">F</text>
 
   ${cells}
 
-  <rect x="664" y="60" width="308" height="118" rx="14" fill="#0B1914" stroke="#065F46"/>
-  <text x="684" y="88" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10.5" letter-spacing="1">TOTAL CONTRIBUTIONS</text>
-  <text x="684" y="116" fill="${THEME.emerald}" font-family="${THEME.sans}" font-size="28" font-weight="900">${m.github.totalContributions}</text>
+  <!-- Smooth Cubic Bezier Momentum Wave -->
+  <path d="${areaPath}" fill="url(#spark-area)"/>
+  <path d="${smoothPath}" fill="none" stroke="url(#spark-line)" stroke-width="2" stroke-linecap="round"/>
 
-  <line x1="684" y1="130" x2="952" y2="130" stroke="#065F46"/>
-  <text x="684" y="152" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10">CURRENT STREAK</text>
-  <text x="684" y="168" fill="${THEME.text}" font-family="${THEME.mono}" font-size="14" font-weight="700">${m.github.currentStreak}d</text>
+  <!-- Right 3-Tile Bento Telemetry Stack -->
+  <rect x="676" y="56" width="296" height="68" rx="12" fill="#0B1622" stroke="#164E63"/>
+  <text x="694" y="78" fill="${THEME.cyan}" font-family="${THEME.mono}" font-size="10" font-weight="700" letter-spacing="1">TOTAL CONTRIBUTIONS</text>
+  <text x="694" y="109" fill="${THEME.text}" font-family="${THEME.sans}" font-size="28" font-weight="900">${m.github.totalContributions}</text>
+  <text x="954" y="106" text-anchor="end" fill="#67E8F9" font-family="${THEME.mono}" font-size="11" font-weight="700">ACTIVE</text>
 
-  <text x="820" y="152" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10">BEST STREAK</text>
-  <text x="820" y="168" fill="${THEME.amber}" font-family="${THEME.mono}" font-size="14" font-weight="700">${m.github.longestStreak}d</text>
+  <rect x="676" y="134" width="142" height="84" rx="12" fill="#0B1622" stroke="#164E63"/>
+  <text x="692" y="158" fill="${THEME.sky}" font-family="${THEME.mono}" font-size="10" font-weight="700">CURRENT</text>
+  <text x="692" y="194" fill="${THEME.text}" font-family="${THEME.sans}" font-size="26" font-weight="900">${m.github.currentStreak}d</text>
+  <text x="692" y="208" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="9.5">STREAK</text>
+
+  <rect x="830" y="134" width="142" height="84" rx="12" fill="#18120B" stroke="#45270A"/>
+  <text x="846" y="158" fill="${THEME.amber}" font-family="${THEME.mono}" font-size="10" font-weight="700">BEST</text>
+  <text x="846" y="194" fill="${THEME.text}" font-family="${THEME.sans}" font-size="26" font-weight="900">${m.github.longestStreak}d</text>
+  <text x="846" y="208" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="9.5">RECORD</text>
 </svg>`;
 }
 

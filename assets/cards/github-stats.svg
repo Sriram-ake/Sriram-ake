@@ -1,35 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="490" height="230" viewBox="0 0 490 230" fill="none">
   <defs>
     <linearGradient id="ghs-ring" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="50%" stop-color="#6366F1"/>
       <stop offset="100%" stop-color="#10B981"/>
     </linearGradient>
   </defs>
   <rect width="490" height="230" rx="18" fill="#111116" stroke="#27272A" stroke-width="1.5"/>
-  <text x="24" y="34" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4">GITHUB TELEMETRY</text>
+  <text x="22" y="34" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4">GITHUB TELEMETRY</text>
+  <text x="468" y="34" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">SCORE 96/100</text>
 
-  <g font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
-    <text x="24" y="74" fill="#A1A1AA" font-size="13">Total Stars Earned</text>
-    <text x="270" y="74" text-anchor="end" fill="#F59E0B" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="15" font-weight="700">13</text>
+  
+      <rect x="22" y="52" width="134" height="70" rx="12" fill="#161109" stroke="#45270A"/>
+      <text x="36" y="75" fill="#F59E0B" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8">STARS EARNED</text>
+      <text x="36" y="106" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="900">13</text>
+      <rect x="166" y="52" width="134" height="70" rx="12" fill="#0B1622" stroke="#164E63"/>
+      <text x="180" y="75" fill="#06B6D4" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8">COMMITS</text>
+      <text x="180" y="106" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="900">280</text>
+      <rect x="22" y="132" width="134" height="70" rx="12" fill="#130D1E" stroke="#4C1D95"/>
+      <text x="36" y="155" fill="#A855F7" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8">REPOSITORIES</text>
+      <text x="36" y="186" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="900">17</text>
+      <rect x="166" y="132" width="134" height="70" rx="12" fill="#091712" stroke="#065F46"/>
+      <text x="180" y="155" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8">FOLLOWERS</text>
+      <text x="180" y="186" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="900">7</text>
 
-    <text x="24" y="106" fill="#A1A1AA" font-size="13">Total Contributions</text>
-    <text x="270" y="106" text-anchor="end" fill="#38BDF8" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="15" font-weight="700">422</text>
-
-    <text x="24" y="138" fill="#A1A1AA" font-size="13">Public Repositories</text>
-    <text x="270" y="138" text-anchor="end" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="15" font-weight="700">17</text>
-
-    <text x="24" y="170" fill="#A1A1AA" font-size="13">Network Followers</text>
-    <text x="270" y="170" text-anchor="end" fill="#A855F7" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="15" font-weight="700">7</text>
-
-    <text x="24" y="202" fill="#A1A1AA" font-size="13">Longest Streak</text>
-    <text x="270" y="202" text-anchor="end" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="15" font-weight="700">12 days</text>
+  <!-- Right Rank Hero Panel -->
+  <rect x="314" y="52" width="154" height="150" rx="14" fill="#0D111A" stroke="#1E293B"/>
+  <g transform="translate(391, 114)">
+    <circle cx="0" cy="0" r="44" stroke="#27272A" stroke-width="7.5" fill="none"/>
+    <circle cx="0" cy="0" r="44" stroke="url(#ghs-ring)" stroke-width="7.5" stroke-linecap="round"
+      stroke-dasharray="276" stroke-dashoffset="11" transform="rotate(-90)" fill="none"/>
+    <text x="0" y="7" text-anchor="middle" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="25" font-weight="900">A+</text>
+    <text x="0" y="24" text-anchor="middle" fill="#06B6D4" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="8.5" font-weight="700" letter-spacing="1">TIER</text>
   </g>
-
-  <g transform="translate(386, 122)">
-    <circle cx="0" cy="0" r="46" stroke="#27272A" stroke-width="8" fill="none"/>
-    <circle cx="0" cy="0" r="46" stroke="url(#ghs-ring)" stroke-width="8" stroke-linecap="round"
-      stroke-dasharray="289" stroke-dashoffset="17" transform="rotate(-90)" fill="none"/>
-    <text x="0" y="6" text-anchor="middle" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="900">A+</text>
-    <text x="0" y="24" text-anchor="middle" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9" letter-spacing="1">BUILDER</text>
-  </g>
+  <text x="391" y="186" text-anchor="middle" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">STREAK: <tspan fill="#10B981" font-weight="700">4d</tspan></text>
 </svg>

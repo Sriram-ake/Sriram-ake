@@ -1,14 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="290" viewBox="0 0 1000 290" fill="none">
-  <defs>
-    <linearGradient id="radar-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.32"/>
-    </linearGradient>
-    <linearGradient id="radar-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#06B6D4"/>
-      <stop offset="100%" stop-color="#A855F7"/>
-    </linearGradient>
-  </defs>
   <style>
     .pulse { animation: pulse 2s ease-in-out infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
@@ -48,20 +38,36 @@
   <text x="384" y="248" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700">APSSDC</text>
   <text x="372" y="264" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">Skill Internship</text>
 
-  <!-- Right Bento Card: 5-Axis Capability Radar + Now Building -->
-  <rect x="546" y="0" width="454" height="290" rx="16" fill="#0D0F18" stroke="#1E293B" stroke-width="1.5"/>
-  <rect x="570" y="20" width="164" height="24" rx="6" fill="#131629" stroke="#6366F1" stroke-opacity="0.5"/>
-  <text x="580" y="36" fill="#38BDF8" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1">CAPABILITY RADAR</text>
-  <text x="976" y="36" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">5-AXIS PROFILE</text>
+  <!-- Right Bento Card: 4-Pillar Engineering Focus -->
+  <rect x="546" y="0" width="454" height="290" rx="16" fill="#111116" stroke="#27272A" stroke-width="1.5"/>
+  <rect x="568" y="18" width="176" height="24" rx="6" fill="#0F172A" stroke="#06B6D4" stroke-opacity="0.45"/>
+  <text x="578" y="34" fill="#06B6D4" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1">ENGINEERING FOCUS</text>
+  <text x="976" y="34" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">4 CORE PILLARS</text>
 
-  <polygon points="773,126.2 795.6,142.6 787,169.3 759,169.3 750.4,142.6" fill="none" stroke="#27272A" stroke-width="1"/><polygon points="773,103.8 817,135.7 800.2,187.4 745.8,187.4 729,135.7" fill="none" stroke="#27272A" stroke-width="1"/><polygon points="773,82 837.7,129 813,205 733,205 708.3,129" fill="none" stroke="#27272A" stroke-width="1"/>
-  <line x1="773" y1="150" x2="773" y2="82" stroke="#27272A" stroke-width="1"/><line x1="773" y1="150" x2="837.7" y2="129" stroke="#27272A" stroke-width="1"/><line x1="773" y1="150" x2="813" y2="205" stroke="#27272A" stroke-width="1"/><line x1="773" y1="150" x2="733" y2="205" stroke="#27272A" stroke-width="1"/><line x1="773" y1="150" x2="708.3" y2="129" stroke="#27272A" stroke-width="1"/>
-  <polygon points="773,87.4 831.2,131.1 807.4,197.3 739.4,196.2 716.1,131.5" fill="url(#radar-fill)" stroke="url(#radar-stroke)" stroke-width="2"/>
-  <circle cx="773" cy="87.4" r="4" fill="#06B6D4" stroke="#09090B" stroke-width="1.5"/><circle cx="831.2" cy="131.1" r="4" fill="#06B6D4" stroke="#09090B" stroke-width="1.5"/><circle cx="807.4" cy="197.3" r="4" fill="#06B6D4" stroke="#09090B" stroke-width="1.5"/><circle cx="739.4" cy="196.2" r="4" fill="#06B6D4" stroke="#09090B" stroke-width="1.5"/><circle cx="716.1" cy="131.5" r="4" fill="#06B6D4" stroke="#09090B" stroke-width="1.5"/>
-  <text x="773" y="62" text-anchor="middle" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="600">DSA (92%)</text><text x="854.8" y="127.4" text-anchor="start" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="600">JAVA / KOTLIN</text><text x="823.5" y="229.6" text-anchor="start" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="600">FULL-STACK</text><text x="722.5" y="229.6" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="600">AI &amp; AGENTS</text><text x="691.2" y="127.4" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="600">SQL &amp; INFRA</text>
+  
+      <rect x="568" y="56" width="410" height="38" rx="9" fill="#091712" stroke="#065F46"/>
+      <rect x="568" y="64" width="3" height="22" rx="1.5" fill="#10B981"/>
+      <text x="582" y="79" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="700">AI &amp; AGENTS</text>
+      <text x="684" y="79" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">JARVIS • Automation • Prompt Workflows</text>
+      <text x="966" y="79" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9.5" font-weight="700">ACTIVE</text>
+      <rect x="568" y="102" width="410" height="38" rx="9" fill="#0B1320" stroke="#1E3A5F"/>
+      <rect x="568" y="110" width="3" height="22" rx="1.5" fill="#38BDF8"/>
+      <text x="582" y="125" fill="#38BDF8" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="700">FULL-STACK</text>
+      <text x="684" y="125" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">JavaScript • React • Node.js • SQL</text>
+      <text x="966" y="125" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9.5" font-weight="700">WEB</text>
+      <rect x="568" y="148" width="410" height="38" rx="9" fill="#130D1E" stroke="#4C1D95"/>
+      <rect x="568" y="156" width="3" height="22" rx="1.5" fill="#A855F7"/>
+      <text x="582" y="171" fill="#A855F7" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="700">CORE &amp; MOBILE</text>
+      <text x="684" y="171" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Java • Kotlin • Android (SmartEducation)</text>
+      <text x="966" y="171" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9.5" font-weight="700">OOP</text>
+      <rect x="568" y="194" width="410" height="38" rx="9" fill="#161109" stroke="#45270A"/>
+      <rect x="568" y="202" width="3" height="22" rx="1.5" fill="#F59E0B"/>
+      <text x="582" y="217" fill="#F59E0B" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="700">ALGORITHMS</text>
+      <text x="684" y="217" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">470+ LeetCode • Trees • Graphs • DP</text>
+      <text x="966" y="217" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9.5" font-weight="700">DSA</text>
 
-  <rect x="568" y="246" width="410" height="30" rx="8" fill="#111827" stroke="#1E293B"/>
-  <circle class="pulse" cx="584" cy="261" r="3.5" fill="#10B981"/>
-  <text x="596" y="265" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5">BUILDING:</text>
-  <text x="662" y="265" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700">JARVIS AI &amp; Full-Stack Systems</text>
+  <rect x="568" y="244" width="410" height="32" rx="9" fill="#0F172A" stroke="#1E293B"/>
+  <circle class="pulse" cx="584" cy="260" r="3.5" fill="#10B981"/>
+  <text x="596" y="264" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5">NOW BUILDING:</text>
+  <text x="686" y="264" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700">JARVIS AI &amp; Full-Stack Systems</text>
 </svg>

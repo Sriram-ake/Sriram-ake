@@ -1,0 +1,66 @@
+{
+  "primitive": {
+    "color": {
+      "zinc-950": "#09090B",
+      "zinc-900": "#111116",
+      "zinc-850": "#18181F",
+      "zinc-800": "#27272A",
+      "zinc-500": "#71717A",
+      "zinc-400": "#A1A1AA",
+      "zinc-50": "#FAFAFA",
+      "indigo-500": "#6366F1",
+      "cyan-500": "#06B6D4",
+      "sky-400": "#38BDF8",
+      "violet-500": "#A855F7",
+      "emerald-500": "#10B981",
+      "amber-500": "#F59E0B",
+      "rose-500": "#F43F5E"
+    },
+    "font": {
+      "sans": "Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "mono": "'JetBrains Mono', 'Fira Code', Consolas, monospace"
+    },
+    "radius": {
+      "sm": 7,
+      "md": 12,
+      "lg": 16,
+      "xl": 18
+    },
+    "space": {
+      "xs": 8,
+      "sm": 12,
+      "md": 16,
+      "lg": 24
+    }
+  },
+  "semantic": {
+    "bg-canvas": "primitive.color.zinc-950",
+    "bg-surface": "primitive.color.zinc-900",
+    "bg-elevated": "primitive.color.zinc-850",
+    "border-subtle": "primitive.color.zinc-800",
+    "text-primary": "primitive.color.zinc-50",
+    "text-muted": "primitive.color.zinc-400",
+    "text-dim": "primitive.color.zinc-500",
+    "accent-primary": "primitive.color.indigo-500",
+    "accent-cyan": "primitive.color.cyan-500",
+    "accent-sky": "primitive.color.sky-400",
+    "accent-violet": "primitive.color.violet-500",
+    "accent-emerald": "primitive.color.emerald-500",
+    "accent-amber": "primitive.color.amber-500",
+    "accent-rose": "primitive.color.rose-500"
+  },
+  "component": {
+    "stack": {
+      "core": { "bg": "#161109", "border": "#45270A", "accent": "semantic.accent-amber" },
+      "web": { "bg": "#0B1320", "border": "#1E3A5F", "accent": "semantic.accent-sky" },
+      "ai": { "bg": "#091712", "border": "#065F46", "accent": "semantic.accent-emerald" },
+      "infra": { "bg": "#180D15", "border": "#701A3E", "accent": "semantic.accent-rose" }
+    },
+    "cp": {
+      "leetcode": { "bg": "#161109", "border": "#45270A", "accent": "semantic.accent-amber" },
+      "codeforces": { "bg": "#0B1320", "border": "#1E3A5F", "accent": "semantic.accent-sky" },
+      "codechef": { "bg": "#130D1E", "border": "#4C1D95", "accent": "semantic.accent-violet" },
+      "gfg": { "bg": "#091712", "border": "#065F46", "accent": "semantic.accent-emerald" }
+    }
+  }
+}
