@@ -13,7 +13,7 @@
     <text x="270" y="74" text-anchor="end" fill="#F59E0B" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="15" font-weight="700">13</text>
 
     <text x="24" y="106" fill="#A1A1AA" font-size="13">Total Contributions</text>
-    <text x="270" y="106" text-anchor="end" fill="#38BDF8" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="15" font-weight="700">280</text>
+    <text x="270" y="106" text-anchor="end" fill="#38BDF8" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="15" font-weight="700">422</text>
 
     <text x="24" y="138" fill="#A1A1AA" font-size="13">Public Repositories</text>
     <text x="270" y="138" text-anchor="end" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="15" font-weight="700">17</text>
@@ -22,7 +22,7 @@
     <text x="270" y="170" text-anchor="end" fill="#A855F7" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="15" font-weight="700">7</text>
 
     <text x="24" y="202" fill="#A1A1AA" font-size="13">Longest Streak</text>
-    <text x="270" y="202" text-anchor="end" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="15" font-weight="700">4 days</text>
+    <text x="270" y="202" text-anchor="end" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="15" font-weight="700">12 days</text>
   </g>
 
   <g transform="translate(386, 122)">
