@@ -644,116 +644,109 @@ function renderLanguages(m) {
 
 function renderActivity(m) {
   const weeks = m.github.weeks.slice(-34);
-  const cellSize = 13;
-  const gap = 4.5;
-  const startX = 48;
-  const startY = 64;
+  const pitch = 17.5;
+  const startX = 52;
+  const startY = 66;
 
+  // Accessible Size + Color + Core-Dot Bubble-Squircle Heat Matrix (UI/UX Pro Max Chart Rule)
   const cells = weeks
     .map((w, wi) =>
       w.contributionDays
         .map((d, di) => {
           const c = d.contributionCount;
-          const x = Math.round((startX + wi * (cellSize + gap)) * 10) / 10;
-          const y = Math.round((startY + di * (cellSize + gap)) * 10) / 10;
+          const cx = Math.round((startX + wi * pitch) * 10) / 10;
+          const cy = Math.round((startY + di * pitch) * 10) / 10;
           if (c === 0) {
-            return `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3" fill="#14141A" stroke="#1F1F28" stroke-width="0.7"/>`;
+            return `<circle cx="${cx}" cy="${cy}" r="2.2" fill="#27272A"/>`;
           }
-          // Cohesive Cyan-to-Ice luminescence scale (no noisy rainbow)
-          const fill =
+          const cfg =
             c <= 2
-              ? '#164E63'
+              ? { s: 7, rx: 2.5, fill: '#3B82F6', glow: false, core: false }
               : c <= 5
-              ? '#0891B2'
+              ? { s: 10, rx: 3, fill: '#06B6D4', glow: false, core: false }
               : c <= 8
-              ? '#06B6D4'
-              : '#67E8F9';
-          const halo =
-            c > 5
-              ? `<rect x="${x - 1.5}" y="${y - 1.5}" width="${cellSize + 3}" height="${cellSize + 3}" rx="4" fill="${fill}" opacity="0.2"/>`
-              : '';
-          const bevel = `<line x1="${x + 2}" y1="${y + 1}" x2="${x + cellSize - 2}" y2="${y + 1}" stroke="#FFFFFF" stroke-opacity="${c > 8 ? '0.65' : '0.25'}" stroke-width="1" stroke-linecap="round"/>`;
-          const cls = c > 8 ? ' class="peak-cell"' : '';
-          return `${halo}<rect${cls} x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3" fill="${fill}"/>${bevel}`;
+              ? { s: 12.5, rx: 3.5, fill: '#10B981', glow: true, core: false }
+              : { s: 14, rx: 4, fill: '#34D399', glow: true, core: true };
+          const x = Math.round((cx - cfg.s / 2) * 10) / 10;
+          const y = Math.round((cy - cfg.s / 2) * 10) / 10;
+          const halo = cfg.glow
+            ? `<rect x="${x - 2}" y="${y - 2}" width="${cfg.s + 4}" height="${cfg.s + 4}" rx="${cfg.rx + 1.5}" fill="${cfg.fill}" opacity="0.2"/>`
+            : '';
+          const core = cfg.core ? `<circle cx="${cx}" cy="${cy}" r="2" fill="#FAFAFA"/>` : '';
+          const cls = cfg.core ? ' class="peak-cell"' : '';
+          return `${halo}<rect${cls} x="${x}" y="${y}" width="${cfg.s}" height="${cfg.s}" rx="${cfg.rx}" fill="${cfg.fill}"/>${core}`;
         })
         .join('')
     )
     .join('');
 
-  // Smooth Cubic Bezier curve for weekly momentum
+  // Weekly Commit Skyline Bars along bottom
   const weekTotals = weeks.map((w) => w.contributionDays.reduce((s, d) => s + d.contributionCount, 0));
   const maxWeek = Math.max(...weekTotals, 1);
-  const spX0 = startX;
-  const spW = weeks.length * (cellSize + gap) - gap;
-  const spYBase = 218;
-  const spH = 24;
-  const pts = weekTotals.map((val, i) => [
-    Math.round((spX0 + (i / Math.max(weekTotals.length - 1, 1)) * spW) * 10) / 10,
-    Math.round((spYBase - (val / maxWeek) * spH) * 10) / 10,
-  ]);
-
-  let smoothPath = `M${pts[0][0]},${pts[0][1]}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const [x0, y0] = pts[i];
-    const [x1, y1] = pts[i + 1];
-    const mx = Math.round(((x0 + x1) / 2) * 10) / 10;
-    smoothPath += ` C${mx},${y0} ${mx},${y1} ${x1},${y1}`;
-  }
-  const areaPath = `${smoothPath} L${pts[pts.length - 1][0]},${spYBase} L${pts[0][0]},${spYBase} Z`;
+  const avgWeek = Math.round(weekTotals.reduce((a, b) => a + b, 0) / Math.max(weekTotals.length, 1));
+  const barBaseY = 216;
+  const maxBarH = 28;
+  const bars = weekTotals
+    .map((val, i) => {
+      const bx = Math.round((startX + i * pitch - 5) * 10) / 10;
+      const bh = Math.max(3, Math.round((val / maxWeek) * maxBarH));
+      const by = barBaseY - bh;
+      const fill = val >= maxWeek * 0.75 ? '#34D399' : val >= maxWeek * 0.4 ? '#06B6D4' : '#3B82F6';
+      return `<rect x="${bx}" y="${by}" width="10" height="${bh}" rx="2.5" fill="${fill}" opacity="0.88"/>`;
+    })
+    .join('');
 
   const months = ['MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
   const monthLabels = months
-    .map((mon, idx) => `<text x="${startX + idx * 74}" y="54" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9.5" font-weight="600">${mon}</text>`)
+    .map((mon, idx) => `<text x="${startX + idx * 74}" y="52" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9.5" font-weight="600">${mon}</text>`)
     .join('');
 
-  const legendColors = ['#14141A', '#164E63', '#0891B2', '#06B6D4', '#67E8F9'];
-  const legend = legendColors
-    .map((col, idx) => `<rect x="${490 + idx * 15}" y="26" width="11" height="11" rx="2.5" fill="${col}" stroke="#27272A" stroke-width="0.6"/>`)
+  // Numeric + Size Legend (Accessible)
+  const legendItems = [
+    { label: '0', r: 2.2, col: '#27272A', x: 382 },
+    { label: '1-2', r: 3.5, col: '#3B82F6', x: 416 },
+    { label: '3-5', r: 4.8, col: '#06B6D4', x: 462 },
+    { label: '6-8', r: 5.8, col: '#10B981', x: 508 },
+    { label: '9+', r: 6.8, col: '#34D399', x: 554 },
+  ];
+  const legend = legendItems
+    .map(
+      (it) =>
+        `<circle cx="${it.x}" cy="31" r="${it.r}" fill="${it.col}"/>
+         <text x="${it.x + 10}" y="34.5" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9">${it.label}</text>`
+    )
     .join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="236" viewBox="0 0 1000 236" fill="none">
-  <defs>
-    <linearGradient id="spark-line" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0891B2"/>
-      <stop offset="60%" stop-color="#06B6D4"/>
-      <stop offset="100%" stop-color="#67E8F9"/>
-    </linearGradient>
-    <linearGradient id="spark-area" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.0"/>
-    </linearGradient>
-  </defs>
   <style>
     .peak-cell { animation: peakPulse 2.4s ease-in-out infinite; }
-    @keyframes peakPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+    @keyframes peakPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.68; } }
     @media (prefers-reduced-motion: reduce) { .peak-cell { animation: none; } }
   </style>
 
   <rect width="1000" height="236" rx="18" fill="${THEME.card}" stroke="${THEME.border}" stroke-width="1.5"/>
-  <text x="28" y="36" fill="${THEME.cyan}" font-family="${THEME.mono}" font-size="12" font-weight="700" letter-spacing="1.5">03 // CONTRIBUTION MATRIX</text>
+  <text x="28" y="36" fill="${THEME.emerald}" font-family="${THEME.mono}" font-size="12" font-weight="700" letter-spacing="1.5">03 // CONTRIBUTION SKYLINE</text>
 
-  <text x="456" y="35" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9.5">LESS</text>
   ${legend}
-  <text x="570" y="35" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9.5">PEAK</text>
   <text x="972" y="36" text-anchor="end" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10.5">SYNCED ${m.updatedAt}</text>
 
-  <!-- Day & Month Axis Labels -->
   ${monthLabels}
-  <text x="28" y="88" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9">M</text>
-  <text x="28" y="123" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9">W</text>
-  <text x="28" y="158" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9">F</text>
+  <text x="26" y="87" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9">M</text>
+  <text x="26" y="122" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9">W</text>
+  <text x="26" y="157" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9">F</text>
 
   ${cells}
 
-  <!-- Smooth Cubic Bezier Momentum Wave -->
-  <path d="${areaPath}" fill="url(#spark-area)"/>
-  <path d="${smoothPath}" fill="none" stroke="url(#spark-line)" stroke-width="2" stroke-linecap="round"/>
+  <!-- Weekly Output Skyline -->
+  <line x1="${startX - 5}" y1="${barBaseY + 2}" x2="${startX + (weeks.length - 1) * pitch + 5}" y2="${barBaseY + 2}" stroke="#27272A" stroke-width="1"/>
+  ${bars}
+  <text x="26" y="216" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="8.5">WK</text>
 
   <!-- Right 3-Tile Bento Telemetry Stack -->
-  <rect x="676" y="56" width="296" height="68" rx="12" fill="#0B1622" stroke="#164E63"/>
-  <text x="694" y="78" fill="${THEME.cyan}" font-family="${THEME.mono}" font-size="10" font-weight="700" letter-spacing="1">TOTAL CONTRIBUTIONS</text>
+  <rect x="676" y="56" width="296" height="68" rx="12" fill="#0B1914" stroke="#065F46"/>
+  <text x="694" y="78" fill="${THEME.emerald}" font-family="${THEME.mono}" font-size="10" font-weight="700" letter-spacing="1">TOTAL CONTRIBUTIONS</text>
   <text x="694" y="109" fill="${THEME.text}" font-family="${THEME.sans}" font-size="28" font-weight="900">${m.github.totalContributions}</text>
-  <text x="954" y="106" text-anchor="end" fill="#67E8F9" font-family="${THEME.mono}" font-size="11" font-weight="700">ACTIVE</text>
+  <text x="954" y="106" text-anchor="end" fill="${THEME.cyan}" font-family="${THEME.mono}" font-size="10.5" font-weight="700">~${avgWeek}/WK</text>
 
   <rect x="676" y="134" width="142" height="84" rx="12" fill="#0B1622" stroke="#164E63"/>
   <text x="692" y="158" fill="${THEME.sky}" font-family="${THEME.mono}" font-size="10" font-weight="700">CURRENT</text>

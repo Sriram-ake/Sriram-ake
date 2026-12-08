@@ -94,7 +94,7 @@
 
     <rect x="446" y="0" width="218" height="52" rx="12" fill="#0B1914" stroke="#065F46"/>
     <text x="462" y="20" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.8">CONTRIBUTIONS</text>
-    <text x="462" y="40" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="800">423+ Commits</text>
+    <text x="462" y="40" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="800">280+ Commits</text>
 
     <rect x="678" y="0" width="258" height="52" rx="12" fill="#190E16" stroke="#881337"/>
     <text x="694" y="20" fill="#F43F5E" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.8">INTERNSHIPS</text>
