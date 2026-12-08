@@ -399,22 +399,20 @@ function renderHero(m) {
 }
 
 function renderAbout() {
-  const pillars = [
-    { tag: 'AI & AGENTS', title: 'JARVIS • Automation • Prompt Workflows', bg: '#091712', border: '#065F46', accent: THEME.emerald, badge: 'ACTIVE' },
-    { tag: 'FULL-STACK', title: 'JavaScript • React • Node.js • SQL', bg: '#0B1320', border: '#1E3A5F', accent: THEME.sky, badge: 'WEB' },
-    { tag: 'CORE & MOBILE', title: 'Java • Kotlin • Android (SmartEducation)', bg: '#130D1E', border: '#4C1D95', accent: THEME.violet, badge: 'OOP' },
-    { tag: 'ALGORITHMS', title: '470+ LeetCode • Trees • Graphs • DP', bg: '#161109', border: '#45270A', accent: THEME.amber, badge: 'DSA' },
+  const milestones = [
+    { metric: '470+', label: 'DSA Problems Solved', sub: 'LeetCode • Arrays • Trees • Graphs • DP', accent: THEME.amber, bg: '#161109', border: '#45270A' },
+    { metric: '3x', label: 'Industry Internships', sub: 'Red Hat • IDM Web • APSSDC', accent: THEME.emerald, bg: '#091712', border: '#065F46' },
+    { metric: '17+', label: 'Shipped Repositories', sub: 'JARVIS AI • Kotlin Apps • Full-Stack Web', accent: THEME.sky, bg: '#0B1320', border: '#1E3A5F' },
   ];
 
-  const pillarRows = pillars
-    .map((p, idx) => {
-      const y = 56 + idx * 46;
+  const cards = milestones
+    .map((item, idx) => {
+      const y = 56 + idx * 60;
       return `
-      <rect x="568" y="${y}" width="410" height="38" rx="9" fill="${p.bg}" stroke="${p.border}"/>
-      <rect x="568" y="${y + 8}" width="3" height="22" rx="1.5" fill="${p.accent}"/>
-      <text x="582" y="${y + 23}" fill="${p.accent}" font-family="${THEME.mono}" font-size="10" font-weight="700">${escapeXml(p.tag)}</text>
-      <text x="684" y="${y + 23}" fill="${THEME.text}" font-family="${THEME.sans}" font-size="11.5" font-weight="600">${escapeXml(p.title)}</text>
-      <text x="966" y="${y + 23}" text-anchor="end" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="9.5" font-weight="700">${escapeXml(p.badge)}</text>`;
+      <rect x="568" y="${y}" width="410" height="50" rx="10" fill="${item.bg}" stroke="${item.border}"/>
+      <text x="586" y="${y + 32}" fill="${item.accent}" font-family="${THEME.sans}" font-size="22" font-weight="900">${escapeXml(item.metric)}</text>
+      <text x="654" y="${y + 22}" fill="${THEME.text}" font-family="${THEME.sans}" font-size="13" font-weight="700">${escapeXml(item.label)}</text>
+      <text x="654" y="${y + 39}" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10">${escapeXml(item.sub)}</text>`;
     })
     .join('');
 
@@ -458,18 +456,18 @@ function renderAbout() {
   <text x="384" y="248" fill="${THEME.text}" font-family="${THEME.sans}" font-size="13.5" font-weight="700">APSSDC</text>
   <text x="372" y="264" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10">Skill Internship</text>
 
-  <!-- Right Bento Card: 4-Pillar Engineering Focus -->
+  <!-- Right Bento Card: Career Milestones & Impact -->
   <rect x="546" y="0" width="454" height="290" rx="16" fill="${THEME.card}" stroke="${THEME.border}" stroke-width="1.5"/>
-  <rect x="568" y="18" width="176" height="24" rx="6" fill="#0F172A" stroke="${THEME.cyan}" stroke-opacity="0.45"/>
-  <text x="578" y="34" fill="${THEME.cyan}" font-family="${THEME.mono}" font-size="10.5" font-weight="700" letter-spacing="1">ENGINEERING FOCUS</text>
-  <text x="976" y="34" text-anchor="end" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10">4 CORE PILLARS</text>
+  <rect x="568" y="18" width="182" height="24" rx="6" fill="#18120B" stroke="${THEME.amber}" stroke-opacity="0.45"/>
+  <text x="578" y="34" fill="${THEME.amber}" font-family="${THEME.mono}" font-size="10.5" font-weight="700" letter-spacing="1">MILESTONES &amp; IMPACT</text>
+  <text x="976" y="34" text-anchor="end" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10">VERIFIED TRACK</text>
 
-  ${pillarRows}
+  ${cards}
 
-  <rect x="568" y="244" width="410" height="32" rx="9" fill="#0F172A" stroke="#1E293B"/>
-  <circle class="pulse" cx="584" cy="260" r="3.5" fill="${THEME.emerald}"/>
-  <text x="596" y="264" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10.5">NOW BUILDING:</text>
-  <text x="686" y="264" fill="${THEME.text}" font-family="${THEME.mono}" font-size="10.5" font-weight="700">JARVIS AI &amp; Full-Stack Systems</text>
+  <rect x="568" y="242" width="410" height="32" rx="9" fill="#0F172A" stroke="#1E293B"/>
+  <circle class="pulse" cx="584" cy="258" r="3.5" fill="${THEME.emerald}"/>
+  <text x="596" y="262" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10.5">OPEN TO:</text>
+  <text x="660" y="262" fill="${THEME.text}" font-family="${THEME.mono}" font-size="10.5" font-weight="700">SWE, AI &amp; Full-Stack Internships / Roles</text>
 </svg>`;
 }
 
@@ -635,120 +633,87 @@ function renderLanguages(m) {
 }
 
 function renderActivity(m) {
-  const weeks = m.github.weeks.slice(-34);
-  const pitch = 17.5;
-  const startX = 52;
-  const startY = 66;
+  // 3D Isometric Game-Voxel Contribution Map (28 weeks x 7 days)
+  const weeks = m.github.weeks.slice(-28);
+  const dx = 8.8;
+  const dy = 4.6;
+  const originX = 285;
+  const originY = 72;
 
-  // Accessible Size + Color + Core-Dot Bubble-Squircle Heat Matrix (UI/UX Pro Max Chart Rule)
-  const cells = weeks
-    .map((w, wi) =>
-      w.contributionDays
-        .map((d, di) => {
-          const c = d.contributionCount;
-          const cx = Math.round((startX + wi * pitch) * 10) / 10;
-          const cy = Math.round((startY + di * pitch) * 10) / 10;
-          if (c === 0) {
-            return `<circle cx="${cx}" cy="${cy}" r="2.2" fill="#27272A"/>`;
-          }
-          const cfg =
-            c <= 2
-              ? { s: 7, rx: 2.5, fill: '#3B82F6', glow: false, core: false }
-              : c <= 5
-              ? { s: 10, rx: 3, fill: '#06B6D4', glow: false, core: false }
-              : c <= 8
-              ? { s: 12.5, rx: 3.5, fill: '#10B981', glow: true, core: false }
-              : { s: 14, rx: 4, fill: '#34D399', glow: true, core: true };
-          const x = Math.round((cx - cfg.s / 2) * 10) / 10;
-          const y = Math.round((cy - cfg.s / 2) * 10) / 10;
-          const halo = cfg.glow
-            ? `<rect x="${x - 2}" y="${y - 2}" width="${cfg.s + 4}" height="${cfg.s + 4}" rx="${cfg.rx + 1.5}" fill="${cfg.fill}" opacity="0.2"/>`
-            : '';
-          const core = cfg.core ? `<circle cx="${cx}" cy="${cy}" r="2" fill="#FAFAFA"/>` : '';
-          const cls = cfg.core ? ' class="peak-cell"' : '';
-          return `${halo}<rect${cls} x="${x}" y="${y}" width="${cfg.s}" height="${cfg.s}" rx="${cfg.rx}" fill="${cfg.fill}"/>${core}`;
-        })
-        .join('')
-    )
-    .join('');
+  const isoCubes = [];
+  for (let wi = 0; wi < weeks.length; wi++) {
+    const days = weeks[wi].contributionDays;
+    for (let di = 0; di < days.length; di++) {
+      const c = days[di].contributionCount;
+      const bx = originX + (wi - di) * dx;
+      const by = originY + (wi + di) * dy;
 
-  // Weekly Commit Skyline Bars along bottom
-  const weekTotals = weeks.map((w) => w.contributionDays.reduce((s, d) => s + d.contributionCount, 0));
-  const maxWeek = Math.max(...weekTotals, 1);
-  const avgWeek = Math.round(weekTotals.reduce((a, b) => a + b, 0) / Math.max(weekTotals.length, 1));
-  const barBaseY = 216;
-  const maxBarH = 28;
-  const bars = weekTotals
-    .map((val, i) => {
-      const bx = Math.round((startX + i * pitch - 5) * 10) / 10;
-      const bh = Math.max(3, Math.round((val / maxWeek) * maxBarH));
-      const by = barBaseY - bh;
-      const fill = val >= maxWeek * 0.75 ? '#34D399' : val >= maxWeek * 0.4 ? '#06B6D4' : '#3B82F6';
-      return `<rect x="${bx}" y="${by}" width="10" height="${bh}" rx="2.5" fill="${fill}" opacity="0.88"/>`;
-    })
-    .join('');
+      const palette =
+        c === 0
+          ? { h: 2, top: '#1E1E26', left: '#14141A', right: '#181820' }
+          : c <= 2
+          ? { h: 7, top: '#3B82F6', left: '#1D4ED8', right: '#2563EB' }
+          : c <= 5
+          ? { h: 13, top: '#22D3EE', left: '#0E7490', right: '#0891B2' }
+          : c <= 8
+          ? { h: 20, top: '#34D399', left: '#047857', right: '#059669' }
+          : { h: 27, top: '#FBBF24', left: '#B45309', right: '#D97706' };
 
-  const months = ['MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-  const monthLabels = months
-    .map((mon, idx) => `<text x="${startX + idx * 74}" y="52" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9.5" font-weight="600">${mon}</text>`)
-    .join('');
+      const h = palette.h;
+      const topPts = `${bx},${by - h} ${bx + dx},${by + dy - h} ${bx},${by + 2 * dy - h} ${bx - dx},${by + dy - h}`;
+      const leftPts = `${bx - dx},${by + dy - h} ${bx},${by + 2 * dy - h} ${bx},${by + 2 * dy} ${bx - dx},${by + dy}`;
+      const rightPts = `${bx},${by + 2 * dy - h} ${bx + dx},${by + dy - h} ${bx + dx},${by + dy} ${bx},${by + 2 * dy}`;
 
-  // Numeric + Size Legend (Accessible)
-  const legendItems = [
-    { label: '0', r: 2.2, col: '#27272A', x: 382 },
-    { label: '1-2', r: 3.5, col: '#3B82F6', x: 416 },
-    { label: '3-5', r: 4.8, col: '#06B6D4', x: 462 },
-    { label: '6-8', r: 5.8, col: '#10B981', x: 508 },
-    { label: '9+', r: 6.8, col: '#34D399', x: 554 },
-  ];
-  const legend = legendItems
-    .map(
-      (it) =>
-        `<circle cx="${it.x}" cy="31" r="${it.r}" fill="${it.col}"/>
-         <text x="${it.x + 10}" y="34.5" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9">${it.label}</text>`
-    )
-    .join('');
+      isoCubes.push(
+        `<polygon points="${leftPts}" fill="${palette.left}"/>` +
+          `<polygon points="${rightPts}" fill="${palette.right}"/>` +
+          `<polygon points="${topPts}" fill="${palette.top}"/>`
+      );
+    }
+  }
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="236" viewBox="0 0 1000 236" fill="none">
-  <style>
-    .peak-cell { animation: peakPulse 2.4s ease-in-out infinite; }
-    @keyframes peakPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.68; } }
-    @media (prefers-reduced-motion: reduce) { .peak-cell { animation: none; } }
-  </style>
+  const level = Math.max(1, Math.floor(m.github.totalContributions / 25));
 
-  <rect width="1000" height="236" rx="18" fill="${THEME.card}" stroke="${THEME.border}" stroke-width="1.5"/>
-  <text x="28" y="36" fill="${THEME.emerald}" font-family="${THEME.mono}" font-size="12" font-weight="700" letter-spacing="1.5">03 // CONTRIBUTION SKYLINE</text>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="256" viewBox="0 0 1000 256" fill="none">
+  <defs>
+    <radialGradient id="iso-glow" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="${THEME.cyan}" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="${THEME.cyan}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="256" rx="18" fill="${THEME.card}" stroke="${THEME.border}" stroke-width="1.5"/>
+  <ellipse cx="340" cy="145" rx="280" ry="95" fill="url(#iso-glow)"/>
 
-  ${legend}
-  <text x="972" y="36" text-anchor="end" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="10.5">SYNCED ${m.updatedAt}</text>
+  <text x="28" y="36" fill="${THEME.cyan}" font-family="${THEME.mono}" font-size="12" font-weight="700" letter-spacing="1.5">03 // 3D CONTRIBUTION QUEST MAP</text>
+  <text x="972" y="36" text-anchor="end" fill="${THEME.amber}" font-family="${THEME.mono}" font-size="11" font-weight="700">LVL ${level} BUILDER • SYNCED ${m.updatedAt}</text>
 
-  ${monthLabels}
-  <text x="26" y="87" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9">M</text>
-  <text x="26" y="122" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9">W</text>
-  <text x="26" y="157" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="9">F</text>
+  <!-- Isometric 3D Voxel Grid -->
+  <g>${isoCubes.join('')}</g>
 
-  ${cells}
+  <!-- Arcade Legend -->
+  <g transform="translate(28, 224)" font-family="${THEME.mono}" font-size="9.5" fill="${THEME.muted}">
+    <rect x="0" y="0" width="10" height="10" rx="2" fill="#1E1E26"/><text x="14" y="8.5">IDLE</text>
+    <rect x="56" y="0" width="10" height="10" rx="2" fill="#3B82F6"/><text x="70" y="8.5">1-2</text>
+    <rect x="104" y="0" width="10" height="10" rx="2" fill="#22D3EE"/><text x="118" y="8.5">3-5</text>
+    <rect x="152" y="0" width="10" height="10" rx="2" fill="#34D399"/><text x="166" y="8.5">6-8</text>
+    <rect x="200" y="0" width="10" height="10" rx="2" fill="#FBBF24"/><text x="214" y="8.5">BOSS 9+</text>
+  </g>
 
-  <!-- Weekly Output Skyline -->
-  <line x1="${startX - 5}" y1="${barBaseY + 2}" x2="${startX + (weeks.length - 1) * pitch + 5}" y2="${barBaseY + 2}" stroke="#27272A" stroke-width="1"/>
-  ${bars}
-  <text x="26" y="216" fill="${THEME.dim}" font-family="${THEME.mono}" font-size="8.5">WK</text>
+  <!-- Right Arcade HUD Telemetry -->
+  <rect x="676" y="56" width="296" height="72" rx="12" fill="#0B1622" stroke="#164E63"/>
+  <text x="694" y="78" fill="${THEME.cyan}" font-family="${THEME.mono}" font-size="10" font-weight="700" letter-spacing="1">TOTAL XP (CONTRIBUTIONS)</text>
+  <text x="694" y="112" fill="${THEME.text}" font-family="${THEME.sans}" font-size="30" font-weight="900">${m.github.totalContributions}</text>
+  <text x="954" y="108" text-anchor="end" fill="${THEME.emerald}" font-family="${THEME.mono}" font-size="11" font-weight="700">ONLINE</text>
 
-  <!-- Right 3-Tile Bento Telemetry Stack -->
-  <rect x="676" y="56" width="296" height="68" rx="12" fill="#0B1914" stroke="#065F46"/>
-  <text x="694" y="78" fill="${THEME.emerald}" font-family="${THEME.mono}" font-size="10" font-weight="700" letter-spacing="1">TOTAL CONTRIBUTIONS</text>
-  <text x="694" y="109" fill="${THEME.text}" font-family="${THEME.sans}" font-size="28" font-weight="900">${m.github.totalContributions}</text>
-  <text x="954" y="106" text-anchor="end" fill="${THEME.cyan}" font-family="${THEME.mono}" font-size="10.5" font-weight="700">~${avgWeek}/WK</text>
+  <rect x="676" y="138" width="142" height="92" rx="12" fill="#0B1914" stroke="#065F46"/>
+  <text x="692" y="162" fill="${THEME.emerald}" font-family="${THEME.mono}" font-size="10" font-weight="700">COMBO</text>
+  <text x="692" y="200" fill="${THEME.text}" font-family="${THEME.sans}" font-size="28" font-weight="900">${m.github.currentStreak}d</text>
+  <text x="692" y="218" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="9.5">ACTIVE STREAK</text>
 
-  <rect x="676" y="134" width="142" height="84" rx="12" fill="#0B1622" stroke="#164E63"/>
-  <text x="692" y="158" fill="${THEME.sky}" font-family="${THEME.mono}" font-size="10" font-weight="700">CURRENT</text>
-  <text x="692" y="194" fill="${THEME.text}" font-family="${THEME.sans}" font-size="26" font-weight="900">${m.github.currentStreak}d</text>
-  <text x="692" y="208" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="9.5">STREAK</text>
-
-  <rect x="830" y="134" width="142" height="84" rx="12" fill="#18120B" stroke="#45270A"/>
-  <text x="846" y="158" fill="${THEME.amber}" font-family="${THEME.mono}" font-size="10" font-weight="700">BEST</text>
-  <text x="846" y="194" fill="${THEME.text}" font-family="${THEME.sans}" font-size="26" font-weight="900">${m.github.longestStreak}d</text>
-  <text x="846" y="208" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="9.5">RECORD</text>
+  <rect x="830" y="138" width="142" height="92" rx="12" fill="#18120B" stroke="#45270A"/>
+  <text x="846" y="162" fill="${THEME.amber}" font-family="${THEME.mono}" font-size="10" font-weight="700">HIGH SCORE</text>
+  <text x="846" y="200" fill="${THEME.text}" font-family="${THEME.sans}" font-size="28" font-weight="900">${m.github.longestStreak}d</text>
+  <text x="846" y="218" fill="${THEME.muted}" font-family="${THEME.mono}" font-size="9.5">BEST STREAK</text>
 </svg>`;
 }
 

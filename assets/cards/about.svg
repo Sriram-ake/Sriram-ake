@@ -38,36 +38,28 @@
   <text x="384" y="248" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700">APSSDC</text>
   <text x="372" y="264" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">Skill Internship</text>
 
-  <!-- Right Bento Card: 4-Pillar Engineering Focus -->
+  <!-- Right Bento Card: Career Milestones & Impact -->
   <rect x="546" y="0" width="454" height="290" rx="16" fill="#111116" stroke="#27272A" stroke-width="1.5"/>
-  <rect x="568" y="18" width="176" height="24" rx="6" fill="#0F172A" stroke="#06B6D4" stroke-opacity="0.45"/>
-  <text x="578" y="34" fill="#06B6D4" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1">ENGINEERING FOCUS</text>
-  <text x="976" y="34" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">4 CORE PILLARS</text>
+  <rect x="568" y="18" width="182" height="24" rx="6" fill="#18120B" stroke="#F59E0B" stroke-opacity="0.45"/>
+  <text x="578" y="34" fill="#F59E0B" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1">MILESTONES &amp; IMPACT</text>
+  <text x="976" y="34" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">VERIFIED TRACK</text>
 
   
-      <rect x="568" y="56" width="410" height="38" rx="9" fill="#091712" stroke="#065F46"/>
-      <rect x="568" y="64" width="3" height="22" rx="1.5" fill="#10B981"/>
-      <text x="582" y="79" fill="#10B981" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="700">AI &amp; AGENTS</text>
-      <text x="684" y="79" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">JARVIS • Automation • Prompt Workflows</text>
-      <text x="966" y="79" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9.5" font-weight="700">ACTIVE</text>
-      <rect x="568" y="102" width="410" height="38" rx="9" fill="#0B1320" stroke="#1E3A5F"/>
-      <rect x="568" y="110" width="3" height="22" rx="1.5" fill="#38BDF8"/>
-      <text x="582" y="125" fill="#38BDF8" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="700">FULL-STACK</text>
-      <text x="684" y="125" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">JavaScript • React • Node.js • SQL</text>
-      <text x="966" y="125" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9.5" font-weight="700">WEB</text>
-      <rect x="568" y="148" width="410" height="38" rx="9" fill="#130D1E" stroke="#4C1D95"/>
-      <rect x="568" y="156" width="3" height="22" rx="1.5" fill="#A855F7"/>
-      <text x="582" y="171" fill="#A855F7" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="700">CORE &amp; MOBILE</text>
-      <text x="684" y="171" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Java • Kotlin • Android (SmartEducation)</text>
-      <text x="966" y="171" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9.5" font-weight="700">OOP</text>
-      <rect x="568" y="194" width="410" height="38" rx="9" fill="#161109" stroke="#45270A"/>
-      <rect x="568" y="202" width="3" height="22" rx="1.5" fill="#F59E0B"/>
-      <text x="582" y="217" fill="#F59E0B" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10" font-weight="700">ALGORITHMS</text>
-      <text x="684" y="217" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">470+ LeetCode • Trees • Graphs • DP</text>
-      <text x="966" y="217" text-anchor="end" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="9.5" font-weight="700">DSA</text>
+      <rect x="568" y="56" width="410" height="50" rx="10" fill="#161109" stroke="#45270A"/>
+      <text x="586" y="88" fill="#F59E0B" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="900">470+</text>
+      <text x="654" y="78" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">DSA Problems Solved</text>
+      <text x="654" y="95" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">LeetCode • Arrays • Trees • Graphs • DP</text>
+      <rect x="568" y="116" width="410" height="50" rx="10" fill="#091712" stroke="#065F46"/>
+      <text x="586" y="148" fill="#10B981" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="900">3x</text>
+      <text x="654" y="138" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Industry Internships</text>
+      <text x="654" y="155" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">Red Hat • IDM Web • APSSDC</text>
+      <rect x="568" y="176" width="410" height="50" rx="10" fill="#0B1320" stroke="#1E3A5F"/>
+      <text x="586" y="208" fill="#38BDF8" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="900">17+</text>
+      <text x="654" y="198" fill="#FAFAFA" font-family="Inter, 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Shipped Repositories</text>
+      <text x="654" y="215" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10">JARVIS AI • Kotlin Apps • Full-Stack Web</text>
 
-  <rect x="568" y="244" width="410" height="32" rx="9" fill="#0F172A" stroke="#1E293B"/>
-  <circle class="pulse" cx="584" cy="260" r="3.5" fill="#10B981"/>
-  <text x="596" y="264" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5">NOW BUILDING:</text>
-  <text x="686" y="264" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700">JARVIS AI &amp; Full-Stack Systems</text>
+  <rect x="568" y="242" width="410" height="32" rx="9" fill="#0F172A" stroke="#1E293B"/>
+  <circle class="pulse" cx="584" cy="258" r="3.5" fill="#10B981"/>
+  <text x="596" y="262" fill="#A1A1AA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5">OPEN TO:</text>
+  <text x="660" y="262" fill="#FAFAFA" font-family="'JetBrains Mono', 'Fira Code', Consolas, monospace" font-size="10.5" font-weight="700">SWE, AI &amp; Full-Stack Internships / Roles</text>
 </svg>
