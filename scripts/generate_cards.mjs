@@ -296,27 +296,19 @@ function renderHero(m) {
   const avatarBlock = m.avatarDataUri
     ? `
     <clipPath id="avatar-clip">
-      <rect x="-62" y="-62" width="124" height="124" rx="24"/>
+      <circle cx="0" cy="0" r="64"/>
     </clipPath>
-    <g transform="translate(868, 122)">
-      <!-- Soft Aurora Halo Behind Frame -->
-      <rect x="-70" y="-70" width="140" height="140" rx="28" fill="url(#hero-ring)" opacity="0.16"/>
-      <!-- Sleek Squircle Frame -->
-      <rect x="-65" y="-65" width="130" height="130" rx="26" fill="#09090B" stroke="url(#hero-ring)" stroke-width="2"/>
-      <image href="${m.avatarDataUri}" x="-62" y="-62" width="124" height="138" clip-path="url(#avatar-clip)" preserveAspectRatio="xMidYMin slice"/>
-      <!-- Minimalist Corner HUD Brackets -->
-      <path d="M-74,-52 L-74,-74 L-52,-74" fill="none" stroke="${THEME.cyan}" stroke-width="2" stroke-linecap="round"/>
-      <path d="M52,-74 L74,-74 L74,-52" fill="none" stroke="${THEME.indigo}" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-74,52 L-74,74 L-52,74" fill="none" stroke="${THEME.amber}" stroke-width="2" stroke-linecap="round"/>
-      <path d="M52,74 L74,74 L74,52" fill="none" stroke="${THEME.rose}" stroke-width="2" stroke-linecap="round"/>
-      <!-- Status Badge -->
-      <rect x="-40" y="53" width="80" height="20" rx="10" fill="#09090B" stroke="${THEME.emerald}" stroke-width="1.2"/>
-      <circle class="pulse" cx="-24" cy="63" r="3.5" fill="${THEME.emerald}"/>
-      <text x="6" y="66.5" text-anchor="middle" fill="${THEME.text}" font-family="${THEME.mono}" font-size="9.5" font-weight="700">ONLINE</text>
+    <g transform="translate(868, 124)">
+      <circle cx="0" cy="0" r="74" fill="none" stroke="url(#hero-ring)" stroke-width="2" stroke-dasharray="10 6" class="spin"/>
+      <circle cx="0" cy="0" r="66" fill="#09090B" stroke="#27272A" stroke-width="2"/>
+      <image href="${m.avatarDataUri}" x="-64" y="-66" width="128" height="142" clip-path="url(#avatar-clip)" preserveAspectRatio="xMidYMin slice"/>
+      <rect x="-42" y="52" width="84" height="20" rx="10" fill="#09090B" stroke="${THEME.emerald}" stroke-width="1.2"/>
+      <circle class="pulse" cx="-26" cy="62" r="3.5" fill="${THEME.emerald}"/>
+      <text x="6" y="65.5" text-anchor="middle" fill="${THEME.text}" font-family="${THEME.mono}" font-size="9.5" font-weight="700">ONLINE</text>
     </g>`
     : `
-    <g transform="translate(868, 122)">
-      <rect x="-65" y="-65" width="130" height="130" rx="26" fill="#18181F" stroke="url(#hero-ring)" stroke-width="2.5"/>
+    <g transform="translate(868, 124)">
+      <circle cx="0" cy="0" r="66" fill="#18181F" stroke="url(#hero-ring)" stroke-width="2.5"/>
       <text x="0" y="10" text-anchor="middle" fill="${THEME.text}" font-family="${THEME.mono}" font-size="26" font-weight="800">AS</text>
     </g>`;
 
