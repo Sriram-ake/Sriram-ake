@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "github": {
     "name": "AKE SRI RAM",
     "login": "Sriram-ake",
@@ -9,7 +9,7 @@
     "forks": 0,
     "followers": 8,
     "totalContributions": 434,
-    "currentStreak": 5,
+    "currentStreak": 1,
     "longestStreak": 12,
     "topLangs": [
       {
@@ -38,38 +38,6 @@
       }
     ],
     "weeks": [
-      {
-        "contributionDays": [
-          {
-            "contributionCount": 0,
-            "date": "2026-04-05"
-          },
-          {
-            "contributionCount": 0,
-            "date": "2026-04-06"
-          },
-          {
-            "contributionCount": 0,
-            "date": "2026-04-07"
-          },
-          {
-            "contributionCount": 0,
-            "date": "2026-04-08"
-          },
-          {
-            "contributionCount": 0,
-            "date": "2026-04-09"
-          },
-          {
-            "contributionCount": 0,
-            "date": "2026-04-10"
-          },
-          {
-            "contributionCount": 0,
-            "date": "2026-04-11"
-          }
-        ]
-      },
       {
         "contributionDays": [
           {
@@ -1189,15 +1157,23 @@
             "date": "2026-12-12"
           }
         ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 0,
+            "date": "2026-12-13"
+          }
+        ]
       }
     ]
   },
   "leetcode": {
-    "total": 473,
+    "total": 474,
     "easy": 343,
-    "medium": 124,
+    "medium": 125,
     "hard": 6,
-    "ranking": 247444
+    "ranking": 246542
   },
   "codeforces": {
     "handle": "Sriram_2007",
