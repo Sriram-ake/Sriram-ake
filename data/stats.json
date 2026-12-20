@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "github": {
     "name": "AKE SRI RAM",
     "login": "Sriram-ake",
@@ -14,7 +14,7 @@
     "topLangs": [
       {
         "name": "JavaScript",
-        "pct": 71.1
+        "pct": 71.2
       },
       {
         "name": "Java",
@@ -38,38 +38,6 @@
       }
     ],
     "weeks": [
-      {
-        "contributionDays": [
-          {
-            "contributionCount": 0,
-            "date": "2026-04-12"
-          },
-          {
-            "contributionCount": 0,
-            "date": "2026-04-13"
-          },
-          {
-            "contributionCount": 0,
-            "date": "2026-04-14"
-          },
-          {
-            "contributionCount": 0,
-            "date": "2026-04-15"
-          },
-          {
-            "contributionCount": 0,
-            "date": "2026-04-16"
-          },
-          {
-            "contributionCount": 0,
-            "date": "2026-04-17"
-          },
-          {
-            "contributionCount": 0,
-            "date": "2026-04-18"
-          }
-        ]
-      },
       {
         "contributionDays": [
           {
@@ -1187,6 +1155,14 @@
           {
             "contributionCount": 1,
             "date": "2026-12-19"
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 0,
+            "date": "2026-12-20"
           }
         ]
       }
