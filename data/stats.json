@@ -8,7 +8,7 @@
     "stars": 13,
     "forks": 0,
     "followers": 8,
-    "totalContributions": 451,
+    "totalContributions": 452,
     "currentStreak": 1,
     "longestStreak": 12,
     "topLangs": [
@@ -1185,7 +1185,7 @@
             "date": "2026-12-25"
           },
           {
-            "contributionCount": 0,
+            "contributionCount": 1,
             "date": "2026-12-26"
           }
         ]
@@ -1193,11 +1193,11 @@
     ]
   },
   "leetcode": {
-    "total": 480,
+    "total": 481,
     "easy": 347,
     "medium": 127,
-    "hard": 6,
-    "ranking": 242328
+    "hard": 7,
+    "ranking": 241516
   },
   "codeforces": {
     "handle": "Sriram_2007",
