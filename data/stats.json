@@ -3,26 +3,30 @@
   "github": {
     "name": "AKE SRI RAM",
     "login": "Sriram-ake",
-    "repos": 19,
-    "ownRepos": 17,
+    "repos": 20,
+    "ownRepos": 18,
     "stars": 13,
     "forks": 0,
     "followers": 8,
-    "totalContributions": 466,
+    "totalContributions": 480,
     "currentStreak": 1,
     "longestStreak": 12,
     "topLangs": [
       {
         "name": "JavaScript",
-        "pct": 71.7
+        "pct": 68.4
       },
       {
         "name": "Java",
-        "pct": 20
+        "pct": 20.2
       },
       {
         "name": "Python",
         "pct": 6.1
+      },
+      {
+        "name": "TypeScript",
+        "pct": 3.1
       },
       {
         "name": "Kotlin",
@@ -31,10 +35,6 @@
       {
         "name": "HTML",
         "pct": 0.3
-      },
-      {
-        "name": "Jupyter Notebook",
-        "pct": 0.2
       }
     ],
     "weeks": [
@@ -1181,7 +1181,7 @@
             "date": "2026-12-31"
           },
           {
-            "contributionCount": 0,
+            "contributionCount": 14,
             "date": "2027-01-01"
           }
         ]
@@ -1193,7 +1193,7 @@
     "easy": 351,
     "medium": 128,
     "hard": 7,
-    "ranking": 237390
+    "ranking": 237495
   },
   "codeforces": {
     "handle": "Sriram_2007",
